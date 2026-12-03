@@ -1,5 +1,5 @@
 # function status_effect_dimitra:on_fire/post_attack_victim
-# tellraw @a {"storage":"constructor:this","nbt":"stat"}
+# tellraw @a ["\n",{"storage":"constructor:this","nbt":"macro"},"\n"]
 # config.constructor:template macro
 # summon text_display ~ ~3 ~ {text:{"nbt":"macro.damage","storage":"constructor:this"},Tags:["ADMINTEST"]}
 # summon text_display ~ ~3 ~ {billboard:"vertical",text:"999",Tags:["ADMINTEST"]}
