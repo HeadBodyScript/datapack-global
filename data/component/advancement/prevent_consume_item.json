@@ -14,6 +14,6 @@
     }
   },
   "rewards": {
-    "function": "component:advancement/prevent_consume_item"
+    "function": "component:prevent_consume_item/advancement"
   }
 }

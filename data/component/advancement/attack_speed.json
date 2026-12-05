@@ -5,6 +5,6 @@
     }
   },
   "rewards": {
-    "function": "component:post_attack"
+    "function": "component:attack_speed/advancement"
   }
 }
