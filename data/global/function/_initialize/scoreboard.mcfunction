@@ -15,7 +15,7 @@ scoreboard objectives add player.global.uuid dummy
 scoreboard objectives add owner.global.uuid dummy
 
 scoreboard objectives add player.global.attack_speed dummy
-scoreboard objectives add player.global.attack_speed.total dummy
+scoreboard objectives add player.global.attack_speed.amount dummy
 
 scoreboard players set #1 CONST 1
 scoreboard players set #2 CONST 2

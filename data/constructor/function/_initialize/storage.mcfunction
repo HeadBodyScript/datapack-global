@@ -33,7 +33,7 @@ data modify storage config.constructor:template stat set value {\
         "crit_chance": {"value": 0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 100}]}, \
         "crit_damage": {"value": 0, "override": "score", "scaling": [{"type": "crit_damage", "scaling": 100}]}},\
 	"on_hit":      	  {"bool": false, "value": 0, "fixed": false},\
-	"recursion":      {"bool": false, "value": 0, "scaling": [{"type": "status_chance", "scaling": 100, "sort": "additive"}]},\
+	"recursion":      {"bool": false, "value": 0, "scaling": [{"type": "status_chance", "scaling": 100, "sort": "multiplicative"}]},\
 	"cooldown":       {"bool": false, "value": 0, "scaling": [{"type": "ability_cooldown", "scaling": 100, "sort": "percentage_of"}]},\
 	"duration":       {"bool": false, "value": 0, "scaling": [{"type": "ability_duration", "scaling": 100, "sort": "multiplicative"}]},\
 	"range":          {"bool": false, "value": 0, "scaling": [{"type": "ability_range", "scaling": 100, "sort": "multiplicative"}]},\

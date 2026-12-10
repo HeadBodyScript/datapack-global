@@ -19,4 +19,4 @@
 
 
 execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.on_hit","with":[{"score":{"objective":"RETURN","name":"#component.on_hit"}}]}," Modified"]
-return 1
+return run random value 1..4
