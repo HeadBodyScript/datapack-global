@@ -1,3 +1,5 @@
+# on hit = compile all on hit bonusses and return this value
+
 # scoreboard players set #onhit RETURN 0
 # execute store result score #onhit RETURN run data get storage constructor:this stat.on_hit.value
 
@@ -17,3 +19,4 @@
 
 
 execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.on_hit","with":[{"score":{"objective":"RETURN","name":"#component.on_hit"}}]}," Modified"]
+return 1

@@ -1,4 +1,5 @@
-execute store result score #calculate.value PARSE run function constructor:get_stat/type/damage
+# make a get stat that has everything
+execute store result score #calculate.value PARSE run function constructor:get_stat/_switch
 execute if data storage config:debug {debug:1b,combat_log:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"score":{"objective":"PARSE","name":"#calculate.value"}}," Damage Type"]
 execute store result score #calculate.percent PARSE run data get storage constructor:this scaling.scaling
 execute if data storage config:debug {debug:1b,combat_log:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"score":{"objective":"PARSE","name":"#calculate.percent"}}," Scaling"]
@@ -9,7 +10,7 @@ return run function component:calculate/percentage_of
 
 
 
-
+# return value if scaling is 100%
 
 
 # object = {"type": "accumulated_souls", "scaling": 10}

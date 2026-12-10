@@ -5,6 +5,9 @@ execute if data storage constructor:this scaling{type:"ability_efficiency"} run 
 execute if data storage constructor:this scaling{type:"ability_range"} run return run function constructor:get_stat/ability_range
 execute if data storage constructor:this scaling{type:"ability_strength"} run return run function constructor:get_stat/ability_strength
 
+execute if data storage constructor:this scaling{type:"status_chance"} run return run function constructor:get_stat/status_chance
+execute if data storage constructor:this scaling{type:"status_damage"} run return run function constructor:get_stat/status_damage
+
 execute if data storage constructor:this scaling{type:"base_attack_damage"} run return run function constructor:get_stat/total_armor
 execute if data storage constructor:this scaling{type:"base_armor"} run return run function constructor:get_stat/total_armor
 execute if data storage constructor:this scaling{type:"base_health"} run return run function constructor:get_stat/total_armor
