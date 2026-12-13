@@ -21,5 +21,6 @@ execute if data storage constructor:this scaling{type:"accumulated_souls"} run r
 execute if data storage constructor:this scaling{type:"void_stacks"} run return run function constructor:get_stat/void_stacks
 execute if data storage constructor:this scaling{type:"recursion"} run return run scoreboard players get #status.recursion RETURN
 # execute if data storage constructor:this scaling{type:"on_hit"} run return run scoreboard players get #status.on_hit RETURN
-execute if data storage constructor:this scaling{type:"on_hit"} run return run function constructor:get_stat/on_hit
+# execute if data storage constructor:this scaling{type:"on_hit"} run return run function constructor:get_stat/on_hit
+execute if data storage constructor:this scaling{type:"on_hit"} run return run data get storage constructor:this stat.on_hit.modified_value 1
 return 0

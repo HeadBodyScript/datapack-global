@@ -16,7 +16,8 @@
 
 
 # ?on hit should only check for sources and add them all together
-
-
-execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.on_hit","with":[{"score":{"objective":"RETURN","name":"#component.on_hit"}}]}," Modified"]
-return run random value 1..4
+execute store result score #LOCAL RETURN run data get storage constructor:this stat.on_hit.modified_value 1
+execute as @s[advancements={arcane_dimitra:passive/phantom/default=true}] run scoreboard players add #LOCAL RETURN 1
+scoreboard players add #LOCAL RETURN 1
+execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.on_hit","with":[{"score":{"objective":"RETURN","name":"#LOCAL"}}]}," Modified"]
+return run scoreboard players get #LOCAL RETURN
