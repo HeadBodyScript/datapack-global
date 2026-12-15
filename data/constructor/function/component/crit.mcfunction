@@ -39,5 +39,13 @@ scoreboard players operation #crit RETURN *= #crit.count LOCAL
 scoreboard players operation #crit RETURN /= #100 CONST
 
 execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.crit_damage","with":[{"score":{"objective":"RETURN","name":"#crit"}}]}," (",{"score":{"objective":"LOCAL","name":"#crit.damage"}},"% x",{"score":{"objective":"LOCAL","name":"#crit.count"}},")"]
-return run scoreboard players get #crit RETURN
+
+# no bonus damage = no entry in the list
+execute unless score #crit RETURN matches 1.. run return 0
+
+# add the crit as a new object to the list, macro[-1] = the object that was just added
+data modify storage constructor:this macro append from storage config.constructor:template macro
+data modify storage constructor:this macro[-1].UUID set from storage constructor:this UUID
+data modify storage constructor:this macro[-1].type set from storage constructor:this stat.crit.type
+execute store result storage constructor:this macro[-1].value float 1 run return run scoreboard players get #crit RETURN
 

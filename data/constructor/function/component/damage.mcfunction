@@ -1,3 +1,5 @@
+# start a new list, damage is always macro[0] (crit appends itself after it)
+data modify storage constructor:this macro set value []
 data modify storage constructor:this macro append from storage config.constructor:template macro
 
 # calculate from constructor:this stat.damage
