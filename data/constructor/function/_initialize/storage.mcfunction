@@ -59,18 +59,18 @@ data modify storage config.constructor:template stat set value {\
 # in 1.26 change scaling to decimal (floats)
 # this will simplify the calculation
 # scaling is 1.5 (150%) 
-# data remove storage config.constructor:template stat
-# data modify storage config.constructor:template stat set value {\
-# 	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
-# 	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
-#         "crit_chance": {"value": 0.0, "override": false, "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
-#         "crit_damage": {"value": 0.0, "override": false, "scaling": [{"type": "crit_damage", "scaling": 1.0}]}},\
-# 	"on_hit":      	  {"bool": false, "value": 0.0, "fixed": false},\
-# 	"recursion":      {"bool": false, "value": 0.0, "scaling": [{"type": "status_chance", "scaling": 1.0}]},\
-# 	"cooldown":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_cooldown", "scaling": 1.0}]},\
-# 	"duration":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_duration", "scaling": 1.0}]},\
-# 	"range":          {"bool": false, "value": 0.0, "scaling": [{"type": "ability_range", "scaling": 1.0}]},\
-# 	"resource":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_efficiency", "scaling": 1.0}], "sort": "mana"},\
-# 	"tags":           []\
-# }
+data remove storage config.constructor:template stat
+data modify storage config.constructor:template stat set value {\
+	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
+	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
+        "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
+        "crit_damage": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_damage", "scaling": 1.0}]}},\
+	"on_hit":      	  {"bool": false, "value": 0.0, "fixed": false},\
+	"recursion":      {"bool": false, "value": 0.0, "scaling": [{"type": "status_chance", "scaling": 1.0, "sort": "multiplicative"}]},\
+	"cooldown":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_cooldown", "scaling": 1.0, "sort": "percentage_of"}]},\
+	"duration":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_duration", "scaling": 1.0, "sort": "multiplicative"}]},\
+	"range":          {"bool": false, "value": 0.0, "scaling": [{"type": "ability_range", "scaling": 1.0, "sort": "multiplicative"}]},\
+	"resource":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_efficiency", "scaling": 1.0, "sort": "percentage_of"}], "sort": "mana"},\
+	"tags":           []\
+}
 
