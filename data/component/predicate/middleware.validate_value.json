@@ -1,0 +1,16 @@
+{
+  "condition": "minecraft:value_check",
+  "value": {
+    "type": "minecraft:storage",
+    "storage": "constructor:this",
+    "path": "by_uuid.value"
+  },
+  "range": {
+    "min": 0,
+    "max": {
+      "type": "minecraft:storage",
+      "storage": "constructor:this",
+      "path": "health"
+    }
+  }
+}

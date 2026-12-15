@@ -2,10 +2,11 @@
 # constructor needs to be executed as the player that used the enchantment or deals the damage
 # execute if data storage config:debug {debug:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"storage":"dimitra:constructor","nbt":"stat"}]
 
-data remove storage constructor:this macro
-data modify storage constructor:this macro set from storage config.constructor:template macro
-execute store result storage constructor:this stat.macro.UUID int 1 store result storage constructor:this macro.UUID int 1 run scoreboard players get @s player.global.uuid
+# data remove storage constructor:this macro
+# data modify storage constructor:this macro set from storage config.constructor:template macro
+# execute store result storage constructor:this stat.macro.UUID int 1 store result storage constructor:this macro.UUID int 1 run scoreboard players get @s player.global.uuid
 
+execute store result storage constructor:this UUID int 1 run scoreboard players get @s player.global.uuid
 
 execute if entity @s[nbt={SelectedItem:{components:{"minecraft:enchantments":{"arcane_dimitra:passive/arcane_transmutation":1}}}}] run data modify storage constructor:this stat.damage.type set value "magic"
 

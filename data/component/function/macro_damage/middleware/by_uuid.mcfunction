@@ -1,28 +1,20 @@
-# function status_effect_dimitra:on_fire/post_attack_victim
-tellraw @a ["By UUID: ",{"storage":"constructor:this","nbt":"macro"}]
-# config.constructor:template macro
-# summon text_display ~ ~3 ~ {text:{"nbt":"macro.damage","storage":"constructor:this"},Tags:["ADMINTEST"]}
-# summon text_display ~ ~3 ~ {billboard:"vertical",text:"999",Tags:["ADMINTEST"]}
-# summon text_display ~ ~ ~ {billboard:"center",text:{"nbt":"macro.damage","storage":"constructor:this"}}
-function component:macro_damage/middleware/armor_reduce
-execute store result score #middleware.health LOCAL run data get entity @s Health
-execute as @s[tag=status.dimitra.arcane] if data storage constructor:this macro{damage_type: "magic"} store result storage constructor:this macro.damage float 1 run data get storage constructor:this macro.damage 1.1
-execute store result score #middleware.damage LOCAL run data get storage constructor:this macro.damage 1
-execute if score #middleware.health LOCAL < #middleware.damage LOCAL store result storage constructor:this macro.damage float 1 run data get entity @s Health 1.2
-execute store result storage global:success success byte 1 run function component:macro_damage/by_uuid.damage with storage constructor:this macro
-execute if data storage global:success {success:0b} run return run function component:macro_damage/callback/by_uuid with entity @s Health
+execute store result storage constructor:this health float 1 run data get entity @s Health 1
+# if the entity died before this constructor plays (died the the raw sword/arrow damage)
+execute if predicate component:middleware.validate_execute run return fail
+data modify storage constructor:this by_uuid set from storage constructor:this macro[0]
+execute if data storage config:debug {debug:1b,middleware:1b} run tellraw @a [{translate:admin.debug.middleware.damage,with:[{"storage":"constructor:this","nbt":"by_uuid.UUID"},{"storage":"constructor:this","nbt":"by_uuid.value"},{"storage":"constructor:this","nbt":"by_uuid.type"}]}]
 
+# check if health is smaller than the damage. Set damage as health to avoid a bug
+execute unless predicate component:middleware.validate_value store result storage constructor:this by_uuid.value float 1 run data get entity @s Health 1
+execute unless predicate component:middleware run function component:macro_damage/default with storage constructor:this by_uuid
 
-# tellraw @a {"storage":"constructor:this","nbt":"stat.macro"}
-execute store result score #middleware.health LOCAL run data get entity @s Health
-execute as @s[tag=status.dimitra.arcane] if data storage constructor:this macro{crit_type: "magic"} store result storage constructor:this macro.crit float 1 run data get storage constructor:this macro.crit 1.1
-execute store result score #middleware.crit LOCAL run data get storage constructor:this macro.crit 1
-execute if score #middleware.health LOCAL < #middleware.crit LOCAL store result storage constructor:this macro.crit int 1 run data get entity @s Health 1.2
-execute store result storage global:success success byte 1 run function component:macro_damage/by_uuid.crit with storage constructor:this macro
-execute if data storage global:success {success:0b} run return run function component:macro_damage/callback/by_uuid with entity @s Health
+# check if health is less than 1 and execute the target
+execute store result storage constructor:this health float 1 run data get entity @s Health 1
+execute if predicate component:middleware.validate_execute run return run function component:macro_damage/callback/by_uuid with storage constructor:this by_uuid{value:2.0}
 
-# on hit needs to be checked and maybe changed
-tag @s add projectile.global.on_hit
-# execute at @s on attacker run function constructor:on_hit
-tag @s remove projectile.global.on_hit
-function component:macro_damage/middleware/armor_reset
+data remove storage constructor:this by_uuid[0]
+execute if data storage constructor:this by_uuid[0] run return run function component:macro_damage/middleware/by_uuid
+
+# assumes it's an empty list
+# data remove storage constructor:this macro
+# data modify storage constructor:this macro set value []
