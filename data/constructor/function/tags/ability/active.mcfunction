@@ -1,6 +1,6 @@
 # execute if data storage config:debug {debug:1b} run tellraw @s [{"translate":"admin.debug.prefix"},"Type - Active"]
 
-execute if entity @s[nbt={SelectedItem:{components:{"minecraft:enchantments":{"arcane_dimitra:passive/sheen":1}}}}] unless score @s arcane.dimitra.cooldown_remaining.sheen matches 1.. run advancement grant @s only arcane_dimitra:passive/sheen/default
+execute if data storage constructor:this enchantments{"arcane_dimitra:passive/sheen":1} unless score @s arcane.dimitra.cooldown_remaining.sheen matches 1.. run advancement grant @s only arcane_dimitra:passive/sheen/default
 
 # execute if data storage constructor:this stat.damage{bool:1b} store result storage constructor:this stat.macro.damage float 1 store result score #constructor.damage LOCAL run function dimitra:components/constructor/sort/damage
 # execute if data storage constructor:this stat.damage_scaling{bool:1b} store result storage constructor:this stat.macro.damage float 1 store result score #constructor.damage LOCAL run function dimitra:components/constructor/sort/damage_scaling

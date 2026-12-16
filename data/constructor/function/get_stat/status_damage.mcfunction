@@ -1,6 +1,4 @@
-# scoreboard players get #status.recursion RETURN
-execute store result storage constructor:this scaling.scaling int 1 run scoreboard players get #scaling RETURN
-# execute store result score #get_stat RETURN run data get entity @s SelectedItem.components.minecraft:enchantments.enchantment_dimitra:ability_duration
-scoreboard players reset #get_stat RETURN
+# use this with "sort": "multiplicative", status_damage is a % that increases the damage
+scoreboard players set #get_stat RETURN 0
 scoreboard players operation #get_stat RETURN += @s status.dimitra.damage
 return run scoreboard players get #get_stat RETURN

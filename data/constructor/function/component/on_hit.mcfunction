@@ -1,23 +1,12 @@
-# on hit = compile all on hit bonusses and return this value
+# returns the amount of on-hit stacks * 100
+# on hit only checks for sources that give extra stacks and adds them to the default value
+execute store result score #scaling RETURN run data get storage constructor:this stat.on_hit.value 1000
+function constructor:component/_round
 
-# scoreboard players set #onhit RETURN 0
-# execute store result score #onhit RETURN run data get storage constructor:this stat.on_hit.value
+# fixed = only use the default value
+execute if data storage constructor:this stat.on_hit{fixed:1b} run return run scoreboard players get #scaling RETURN
 
-# execute store result score @s PARSE run function constructor:get_stat/type/status_chance
-# scoreboard players reset #component RETURN
-# execute store result score #02 LOCAL run function component:calculate/recursion
+execute if entity @s[advancements={arcane_dimitra:passive/phantom/default=true}] run scoreboard players operation #scaling RETURN += #100 CONST
 
-# scoreboard players operation #onhit RETURN += #02 LOCAL
-# execute if entity @s[nbt={SelectedItem:{components:{"minecraft:enchantments":{"arcane_dimitra:on-hit/phantom":1}}}}] run scoreboard players operation #onhit RETURN += #02 LOCAL
-
-# return run scoreboard players get #onhit RETURN
-
-
-
-
-# ?on hit should only check for sources and add them all together
-execute store result score #LOCAL RETURN run data get storage constructor:this stat.on_hit.modified_value 1
-execute as @s[advancements={arcane_dimitra:passive/phantom/default=true}] run scoreboard players add #LOCAL RETURN 1
-scoreboard players add #LOCAL RETURN 1
-execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.on_hit","with":[{"score":{"objective":"RETURN","name":"#LOCAL"}}]}," Modified"]
-return run scoreboard players get #LOCAL RETURN
+execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.on_hit","with":[{"score":{"objective":"RETURN","name":"#scaling"}}]}," * 100"]
+return run scoreboard players get #scaling RETURN

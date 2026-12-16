@@ -1,15 +1,7 @@
-# "multiplicative" use #scaling LOCAL as a % to increase #scaling PARSE
-
-# 50 (range)
-# 50% increase of value (50) = 75
-
-# #calculate.value PARSE
-# #calculate.percent PARSE
-
-# scaling LOCAL = percent
-# #scaling PARSE = value
-# say multiplicative
-scoreboard players operation #calculate.percent PARSE = #scaling LOCAL
-scoreboard players operation #calculate.value PARSE = #scaling PARSE
-
-return run function component:calculate/percentage_sum
+# increase with a %: value * (100 + percent) / 100
+# 60 with 50 = 90 || 60 with -50 = 30
+scoreboard players operation #scaling.percent LOCAL += #100 CONST
+# a negative stat can remove 90% at most
+execute if score #scaling.percent LOCAL matches ..9 run scoreboard players set #scaling.percent LOCAL 10
+scoreboard players operation #scaling RETURN *= #scaling.percent LOCAL
+scoreboard players operation #scaling RETURN /= #100 CONST

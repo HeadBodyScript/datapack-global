@@ -7,7 +7,6 @@ execute if data storage constructor:this stat.crit.crit_chance{override:"fixed"}
 execute store result score @s PARSE run function constructor:component/crit/chance
 
 # scaling / value = every 100% is a guaranteed crit, the remainder is a random chance (true = legacy "use value")
-scoreboard players reset #calculate.recursion RETURN
 execute if data storage constructor:this stat.crit.crit_chance{override:"scaling"} run return run function component:calculate/recursion
 execute if data storage constructor:this stat.crit.crit_chance{override:"value"} run return run function component:calculate/recursion
 execute if data storage constructor:this stat.crit.crit_chance{override:true} run return run function component:calculate/recursion

@@ -1,24 +1,11 @@
-data modify storage constructor:this macro append from storage config.constructor:template macro
-
-# calculate from constructor:this stat.damage, macro[-1] = the object that was just added
-data modify storage constructor:this macro[-1].UUID set from storage constructor:this UUID
-data modify storage constructor:this macro[-1].type set from storage constructor:this stat.damage.type
-
-
-# base value, RETURN can be modified inside of ./scaling || PARSE should not be modified and is used if the scaling increases the base value
-execute store result score #scaling RETURN store result score #scaling PARSE run data get storage constructor:this stat.damage.value
-
+# returns damage * 100, also adds the damage as a new object to the list `constructor:this macro`
+execute store result score #scaling RETURN run data get storage constructor:this stat.damage.value 1000
+function constructor:component/_round
 data modify storage constructor:this array set value []
 data modify storage constructor:this array set from storage constructor:this stat.damage.scaling
 
-# requires: constructor:this array 
-# [{"type": "total_attack_damage", "scaling": 100},{"type": "accumulated_souls", "scaling": 10}]
-# returns the modified value
-execute store result storage constructor:this macro[-1].value float 1 run return run function constructor:component/_scaling
-
-
-
-
-
-# function constructor:component/scaling
-# return run scoreboard players get #scaling RETURN
+# macro[-1] = the object that was just added
+data modify storage constructor:this macro append from storage config.constructor:template macro
+data modify storage constructor:this macro[-1].UUID set from storage constructor:this UUID
+data modify storage constructor:this macro[-1].type set from storage constructor:this stat.damage.type
+execute store result storage constructor:this macro[-1].value float 0.01 run return run function constructor:component/_scaling

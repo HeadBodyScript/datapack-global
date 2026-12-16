@@ -18,7 +18,9 @@ All the features and rules will be explained in this file
  ┃ ┃ ┃ ┣ 📜energy.mcfunction
  ┃ ┃ ┃ ┗ 📜mana.mcfunction
  ┃ ┃ ┣ 📂sort
+ ┃ ┃ ┃ ┣ 📜haste.mcfunction
  ┃ ┃ ┃ ┣ 📜multiplicative.mcfunction
+ ┃ ┃ ┃ ┣ 📜multiplicative_inverse.mcfunction
  ┃ ┃ ┃ ┗ 📜percentage_of.mcfunction
  ┃ ┃ ┣ 📜cooldown.mcfunction
  ┃ ┃ ┣ 📜crit.mcfunction
@@ -28,13 +30,18 @@ All the features and rules will be explained in this file
  ┃ ┃ ┣ 📜range.mcfunction
  ┃ ┃ ┣ 📜recursion.mcfunction
  ┃ ┃ ┣ 📜resource.mcfunction
- ┃ ┃ ┣ 📜scaling_array.mcfunction
  ┃ ┃ ┣ 📜stack.mcfunction
  ┃ ┃ ┣ 📜status.mcfunction
- ┃ ┃ ┣ 📜_scaling.mcfunction
+ ┃ ┃ ┣ 📜_round.mcfunction
+ ┃ ┃ ┣ 📜_scaling.mcfunction // loops through `scaling`
  ┃ ┃ ┗ 📜_sort.mcfunction
  ┃ ┣ 📂constructor // the constructor. Here the @data will be dissected. Each component has a return value that is stored as `stat.{type}.modified_value` and should be saved as a `float`
+ ┃ ┃ ┣ 📜basic.mcfunction
  ┃ ┃ ┣ 📜default.mcfunction
+ ┃ ┃ ┣ 📜on_hit.mcfunction
+ ┃ ┃ ┣ 📜status.mcfunction
+ ┃ ┃ ┣ 📜_calculate.mcfunction // runs every component, shared by all constructors
+ ┃ ┃ ┗ 📜_setup.mcfunction // clears the data of the previous constructor, shared by all constructors
  ┃ ┣ 📂get_stat // is a library of stats that the constructor can use to obtain an `int` value used in the calculation
  ┃ ┃ ┣ 📂resource
  ┃ ┃ ┃ ┣ 📜.switch
@@ -56,15 +63,19 @@ All the features and rules will be explained in this file
  ┃ ┃ ┣ 📜ability_strength.mcfunction
  ┃ ┃ ┣ 📜accumulated_souls.mcfunction
  ┃ ┃ ┣ 📜attack_speed.mcfunction
+ ┃ ┃ ┣ 📜base_armor.mcfunction
  ┃ ┃ ┣ 📜base_attack_damage.mcfunction
+ ┃ ┃ ┣ 📜base_attack_speed.mcfunction
  ┃ ┃ ┣ 📜base_health.mcfunction
  ┃ ┃ ┣ 📜bonus_attack_damage.mcfunction
  ┃ ┃ ┣ 📜bonus_health.mcfunction
  ┃ ┃ ┣ 📜crit_chance.mcfunction
  ┃ ┃ ┣ 📜crit_damage.mcfunction
  ┃ ┃ ┣ 📜on_hit.mcfunction
+ ┃ ┃ ┣ 📜ranged_damage.mcfunction
  ┃ ┃ ┣ 📜status_chance.mcfunction
  ┃ ┃ ┣ 📜status_damage.mcfunction
+ ┃ ┃ ┣ 📜status_duration.mcfunction
  ┃ ┃ ┣ 📜total_armor.mcfunction
  ┃ ┃ ┣ 📜total_attack_damage.mcfunction
  ┃ ┃ ┣ 📜total_health.mcfunction
@@ -99,11 +110,11 @@ data modify storage config.constructor:template stat set value {\
         "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
         "crit_damage": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_damage", "scaling": 1.0}]}},\
 	"on_hit":      	  {"bool": false, "value": 0.0, "fixed": false},\
-	"recursion":      {"bool": false, "value": 0.0, "scaling": [{"type": "status_chance", "scaling": 1.0, "sort": "temp"}]},\
+	"recursion":      {"bool": false, "value": 0.0, "scaling": [{"type": "status_chance", "scaling": 1.0, "sort": "additive"}]},\
 	"cooldown":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_cooldown", "scaling": 1.0, "sort": "haste"}]},\
 	"duration":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_duration", "scaling": 1.0, "sort": "multiplicative"}]},\
 	"range":          {"bool": false, "value": 0.0, "scaling": [{"type": "ability_range", "scaling": 1.0, "sort": "multiplicative"}]},\
-	"resource":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_efficiency", "scaling": 1.0, "sort": "percentage_of"}], "sort": "mana"},\
+	"resource":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_efficiency", "scaling": 1.0, "sort": "multiplicative_inverse"}], "sort": "mana"},\
 	"tags":           []\
 }
 
@@ -124,7 +135,7 @@ example:
 if no sort is provided, default to `additive` even if it doesn't make sense
 
 in `"damage"` it should default to `additive`
-in `"recursion"` it should add 
+in `"recursion"` it should add all values from `"scaling": []` together and that value will be used to loop through a function. the value is a % and if checks if the % passed out of 100 (value/100) if it passed add +1 to default value and remove 100 from scaling value. This loops untill the scaling value is 0 or less (This could be a check with a loot_table if that exploit still exists)
 in `"cooldown"` (haste) the scaling should remove the scaling/value from the default value based on the haste formula. If the player has 50 haste stat on an ability that has a 60 second cooldown the ability should last 40 seconds (see formula. This should also work in reverse where if the player has -50 haste the cooldown should increase)
 in `"duration"` (multiplicative) the scaling should increase the default value with a % from scaling/value. If the player has 50 duration stat on an ability that lasts 60 seconds the new duration should be 90 seconds (50% added to 60)
 in `"range"` (multiplicative) it should work the same as with duration
@@ -133,3 +144,19 @@ Haste:
 {seconds} * 100 / (100 + {haste})
 60 * 100 / (100 + 50) = 40
 
+If the haste is negative the formula is used in reverse: {seconds} * (100 + {-haste}) / 100
+60 * (100 + 50) / 100 = 90 (the normal formula would divide by 0 at -100 haste)
+
+# technical details
+- `cooldown` and `duration`: `value` is in seconds, `modified_value` is in ticks (60 seconds = 1200.0)
+- `scaling` is applied from first to last, every sort changes the result of the previous one. `[additive 50, multiplicative 50]` on 10 = (10 + 50) + 50% = 90
+- results are never negative. `multiplicative` can remove 90% at most
+- values and results have 2 decimals. Sorts that use a % round it down to a whole %
+- `recursion` adds everything in `scaling` together and ignores `sort`
+- `on_hit`: `value` is the amount of stacks, other sources (phantom) add to it. `"fixed": true` only uses `value`
+- `crit`: `modified_value` is the bonus damage. The `crit_chance` and `crit_damage` `value` are in % (50.0 = 50%)
+- `resource`: the constructor only calculates the cost, `component/resource/.switch` removes it from the player
+
+# tests
+`/function _testing:test_scripts/constructor` tests every rule in this file
+`/function _testing:test_scripts/constructor_live_damage` tests if the damage is dealt to an entity

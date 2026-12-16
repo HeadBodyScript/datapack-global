@@ -1,2 +1,3 @@
-# execute store result score #get_stat RETURN run scoreboard players get #TEMP.arcane.dimitra.counter.applied_void INT
-# return run scoreboard players get #get_stat RETURN
+# the stacks are saved on the victim, but the constructor is executed as the attacker
+# void_consumption/enchantment/default already puts the stacks of the victim in stat.damage.value, so this returns 0 to not count them twice
+return 0

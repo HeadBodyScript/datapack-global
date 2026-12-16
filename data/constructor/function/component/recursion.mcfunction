@@ -1,31 +1,18 @@
-# recursion = for each 100% add +1, if less than 100% value becomes random chance to add +1
+# returns (default value + how many times the chance passed) * 100
+# chance = every object of `scaling` added together: 250% = +2, and 50% chance for another +1
 
-# scoreboard players reset #calculate.recursion RETURN
-# execute store result score #calculate.value PARSE run function constructor:get_stat/type/recursion
-# execute store result score #calculate.percent PARSE run data get storage constructor:this stat.recursion.scaling
-# execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.recursion","with":[{"score":{"objective":"PARSE","name":"#calculate.percent"}}]}," Scaling"]
-# execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.recursion","with":[{"score":{"objective":"PARSE","name":"#calculate.value"}}]}," Value"]
-# execute store result score @s PARSE run function component:calculate/percentage_of
-# execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.recursion","with":[{"score":{"objective":"PARSE","name":"#calculate.percent"}}]}," Percentage"]
-# execute store result score #component.recursion LOCAL run function component:calculate/recursion
-# scoreboard players operation #component.recursion RETURN = #component.recursion LOCAL
-# execute store result score #component.recursion LOCAL run data get storage constructor:this stat.recursion.value
-# scoreboard players operation #component.recursion RETURN += #component.recursion LOCAL
-# execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.recursion","with":[{"score":{"objective":"RETURN","name":"#component.recursion"}}]}," Modified"]
-# return run scoreboard players get #component.recursion RETURN
-
-
-
-
-execute store result score #scaling RETURN store result score #scaling PARSE run data get storage constructor:this stat.recursion.value
+# #scaling RETURN = chance * 100, without `sort` everything is added together
+scoreboard players set #scaling RETURN 0
 data modify storage constructor:this array set value []
 data modify storage constructor:this array set from storage constructor:this stat.recursion.scaling
-# tellraw @a ["\n",{"storage":"constructor:this","nbt":"array"},"\n"]
-# tellraw @s [{"score":{"objective":"entity.dimitra.attribute.status_chance","name":"@s"}}," parse for recursion"]
+data remove storage constructor:this array[].sort
 execute store result score @s PARSE run function constructor:component/_scaling
-# tellraw @s [{"score":{"objective":"PARSE","name":"@s"}}," parse for recursion"]
+scoreboard players operation @s PARSE /= #100 CONST
+execute store result score #recursion LOCAL run function component:calculate/recursion
+scoreboard players operation #recursion LOCAL *= #100 CONST
 
-scoreboard players reset #calculate.recursion RETURN
-return run function component:calculate/recursion
-
-# value needs to be recursioned
+# default value
+execute store result score #scaling RETURN run data get storage constructor:this stat.recursion.value 1000
+function constructor:component/_round
+scoreboard players operation #scaling RETURN += #recursion LOCAL
+return run scoreboard players get #scaling RETURN
