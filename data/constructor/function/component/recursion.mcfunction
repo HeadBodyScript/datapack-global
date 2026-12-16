@@ -18,6 +18,7 @@
 
 
 execute store result score #scaling RETURN store result score #scaling PARSE run data get storage constructor:this stat.recursion.value
+data modify storage constructor:this array set value []
 data modify storage constructor:this array set from storage constructor:this stat.recursion.scaling
 # tellraw @a ["\n",{"storage":"constructor:this","nbt":"array"},"\n"]
 # tellraw @s [{"score":{"objective":"entity.dimitra.attribute.status_chance","name":"@s"}}," parse for recursion"]

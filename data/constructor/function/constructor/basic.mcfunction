@@ -1,3 +1,5 @@
+# clear the damage list of the previous constructor
+data remove storage constructor:this macro[]
 execute store result storage constructor:this UUID int 1 run scoreboard players get @s player.global.uuid
 execute if data storage constructor:this stat.recursion{bool:1b} store result storage constructor:this stat.recursion.modified_value int 1 run function constructor:component/recursion
 execute if data storage constructor:this stat.on_hit{bool:1b} store result storage constructor:this stat.on_hit.modified_value int 1 run function constructor:component/on_hit

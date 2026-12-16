@@ -1,0 +1,135 @@
+@data = `constructor:this stat`
+
+This folder is responsible for the math and output of data
+
+All the features and rules will be explained in this file
+
+
+# file tree
+📦constructor
+ ┣ 📂function
+ ┃ ┣ 📂component // called in the constructor. Grouped into their own type to allow unique features per type. 
+ ┃ ┃ ┣ 📂crit
+ ┃ ┃ ┃ ┣ 📜chance.mcfunction
+ ┃ ┃ ┃ ┣ 📜count.mcfunction
+ ┃ ┃ ┃ ┗ 📜damage.mcfunction
+ ┃ ┃ ┣ 📂resource
+ ┃ ┃ ┃ ┣ 📜.switch.mcfunction
+ ┃ ┃ ┃ ┣ 📜energy.mcfunction
+ ┃ ┃ ┃ ┗ 📜mana.mcfunction
+ ┃ ┃ ┣ 📂sort
+ ┃ ┃ ┃ ┣ 📜multiplicative.mcfunction
+ ┃ ┃ ┃ ┗ 📜percentage_of.mcfunction
+ ┃ ┃ ┣ 📜cooldown.mcfunction
+ ┃ ┃ ┣ 📜crit.mcfunction
+ ┃ ┃ ┣ 📜damage.mcfunction
+ ┃ ┃ ┣ 📜duration.mcfunction
+ ┃ ┃ ┣ 📜on_hit.mcfunction
+ ┃ ┃ ┣ 📜range.mcfunction
+ ┃ ┃ ┣ 📜recursion.mcfunction
+ ┃ ┃ ┣ 📜resource.mcfunction
+ ┃ ┃ ┣ 📜scaling_array.mcfunction
+ ┃ ┃ ┣ 📜stack.mcfunction
+ ┃ ┃ ┣ 📜status.mcfunction
+ ┃ ┃ ┣ 📜_scaling.mcfunction
+ ┃ ┃ ┗ 📜_sort.mcfunction
+ ┃ ┣ 📂constructor // the constructor. Here the @data will be dissected. Each component has a return value that is stored as `stat.{type}.modified_value` and should be saved as a `float`
+ ┃ ┃ ┣ 📜default.mcfunction
+ ┃ ┣ 📂get_stat // is a library of stats that the constructor can use to obtain an `int` value used in the calculation
+ ┃ ┃ ┣ 📂resource
+ ┃ ┃ ┃ ┣ 📜.switch
+ ┃ ┃ ┃ ┣ 📜energy.mcfunction
+ ┃ ┃ ┃ ┗ 📜mana.mcfunction
+ ┃ ┃ ┣ 📂type
+ ┃ ┃ ┃ ┣ 📜cooldown.mcfunction
+ ┃ ┃ ┃ ┣ 📜crit_chance.mcfunction
+ ┃ ┃ ┃ ┣ 📜damage.mcfunction
+ ┃ ┃ ┃ ┣ 📜duration.mcfunction
+ ┃ ┃ ┃ ┣ 📜range.mcfunction
+ ┃ ┃ ┃ ┣ 📜recursion.mcfunction
+ ┃ ┃ ┃ ┣ 📜resource.mcfunction
+ ┃ ┃ ┃ ┗ 📜resource.type.mcfunction
+ ┃ ┃ ┣ 📜ability_cooldown.mcfunction
+ ┃ ┃ ┣ 📜ability_duration.mcfunction
+ ┃ ┃ ┣ 📜ability_efficiency.mcfunction
+ ┃ ┃ ┣ 📜ability_range.mcfunction
+ ┃ ┃ ┣ 📜ability_strength.mcfunction
+ ┃ ┃ ┣ 📜accumulated_souls.mcfunction
+ ┃ ┃ ┣ 📜attack_speed.mcfunction
+ ┃ ┃ ┣ 📜base_attack_damage.mcfunction
+ ┃ ┃ ┣ 📜base_health.mcfunction
+ ┃ ┃ ┣ 📜bonus_attack_damage.mcfunction
+ ┃ ┃ ┣ 📜bonus_health.mcfunction
+ ┃ ┃ ┣ 📜crit_chance.mcfunction
+ ┃ ┃ ┣ 📜crit_damage.mcfunction
+ ┃ ┃ ┣ 📜on_hit.mcfunction
+ ┃ ┃ ┣ 📜status_chance.mcfunction
+ ┃ ┃ ┣ 📜status_damage.mcfunction
+ ┃ ┃ ┣ 📜total_armor.mcfunction
+ ┃ ┃ ┣ 📜total_attack_damage.mcfunction
+ ┃ ┃ ┣ 📜total_health.mcfunction
+ ┃ ┃ ┣ 📜void_stacks.mcfunction
+ ┃ ┃ ┗ 📜_switch.mcfunction
+ ┃ ┣ 📂tags
+ ┃ ┃ ┣ 📂ability
+ ┃ ┃ ┃ ┣ 📜active.mcfunction
+ ┃ ┃ ┃ ┣ 📜attack.mcfunction
+ ┃ ┃ ┃ ┣ 📜charge.mcfunction
+ ┃ ┃ ┃ ┣ 📜on_hit.mcfunction
+ ┃ ┃ ┃ ┗ 📜passive.mcfunction
+ ┃ ┃ ┣ 📜get_type.ability.mcfunction
+ ┃ ┃ ┣ 📜get_type.weapon.post.mcfunction
+ ┃ ┃ ┗ 📜get_type.weapon.pre.mcfunction
+ ┃ ┣ 📂_initialize
+ ┃ ┃ ┣ 📜scoreboard.mcfunction
+ ┃ ┃ ┗ 📜storage.mcfunction
+ ┃ ┣ 📂_process
+ ┃ ┃ ┗ 📜default.mcfunction
+ ┃ ┣ 📜initialize.mcfunction
+ ┃ ┗ 📜process.mcfunction
+ ┗ 📜README.md
+
+
+These are the data values
+data modify storage config.constructor:template macro set value {"value": 0.0, "type": "player_attack", "UUID": 0 }
+data modify storage constructor:this macro set value []
+data modify storage config.constructor:template stat set value {\
+	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
+	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
+        "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
+        "crit_damage": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_damage", "scaling": 1.0}]}},\
+	"on_hit":      	  {"bool": false, "value": 0.0, "fixed": false},\
+	"recursion":      {"bool": false, "value": 0.0, "scaling": [{"type": "status_chance", "scaling": 1.0, "sort": "temp"}]},\
+	"cooldown":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_cooldown", "scaling": 1.0, "sort": "haste"}]},\
+	"duration":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_duration", "scaling": 1.0, "sort": "multiplicative"}]},\
+	"range":          {"bool": false, "value": 0.0, "scaling": [{"type": "ability_range", "scaling": 1.0, "sort": "multiplicative"}]},\
+	"resource":       {"bool": false, "value": 0.0, "scaling": [{"type": "ability_efficiency", "scaling": 1.0, "sort": "percentage_of"}], "sort": "mana"},\
+	"tags":           []\
+}
+
+`config.constructor:template macro` is used as an object that gets added to `constructor:this macro` as a list
+`constructor:this macro` is a list that is looped through inside of the `macro_damage/middleware` functions
+`config.constructor:template stat` is what is copied into `constructor:this stat` where the constructor will used the data to return a value that is stored as `stat.{type}.modified_value` and should be saved as a `float`
+
+I will now explain how `config.constructor:template stat` is constructed
+We have the main values `damage`, `crit`, `on_hit`, `recursion`, `cooldown`, `duration`, `range`, `resource`, `tags`
+Inside each of these (except `tags`) there is a `"bool": true/false`. true = the constructor will calculate this component. false = this component is ignore. This is used to avoid calculating things that don't need to be calculated and reduces stress on the system
+Next there is `"value": 0.0` this is the default value of this stat
+Inside of `damage` and `crit` there is a string called `"type": "player_attack"` this is the damage type that will be applied to the target
+`"scaling": []` is a list where each item has a `type`, `scaling` and `sort`. The `type` refers to the stat that will be used in the calculation. `scaling` is a float that describes how effective the value from `type` is. `sort` is used to identify if the value from `"scaling": []` should be added `+` (additive), subtracted `-` (subtractive), multiplied `*` (multiplicative), devided `/` (multiplicative_inverse), percentage of `%` (percentage_of), haste `` by/from the main value
+example:
+> "damage":         {"bool": false, "value": 2.0, "type": "player_attack", "scaling": [{"type": "attack_damage", "scaling": 0.5, "sort": "additive"}]}
+> The player has 10 "attack_damage"
+> (10 * 0.5) + 2 = 7
+if no sort is provided, default to `additive` even if it doesn't make sense
+
+in `"damage"` it should default to `additive`
+in `"recursion"` it should add 
+in `"cooldown"` (haste) the scaling should remove the scaling/value from the default value based on the haste formula. If the player has 50 haste stat on an ability that has a 60 second cooldown the ability should last 40 seconds (see formula. This should also work in reverse where if the player has -50 haste the cooldown should increase)
+in `"duration"` (multiplicative) the scaling should increase the default value with a % from scaling/value. If the player has 50 duration stat on an ability that lasts 60 seconds the new duration should be 90 seconds (50% added to 60)
+in `"range"` (multiplicative) it should work the same as with duration
+in `"resource"` (multiplicative_inverse) it should be the reverse of duration. If the player has 50 efficiency stat on an ability that has 100 mana the new value should be 50 (50% of 100)
+Haste:
+{seconds} * 100 / (100 + {haste})
+60 * 100 / (100 + 50) = 40
+

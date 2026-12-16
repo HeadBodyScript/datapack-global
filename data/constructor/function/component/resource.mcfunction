@@ -20,5 +20,6 @@
 
 
 execute store result score #scaling RETURN store result score #scaling PARSE run data get storage constructor:this stat.resource.value
+data modify storage constructor:this array set value []
 data modify storage constructor:this array set from storage constructor:this stat.resource.scaling
 return run function constructor:component/_scaling

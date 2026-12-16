@@ -1,3 +1,5 @@
+# clear the damage list of the previous constructor
+data remove storage constructor:this macro[]
 execute store result storage constructor:this UUID int 1 store result storage constructor:this stat.macro.UUID int 1 run scoreboard players get @s player.global.uuid
 
 execute as @s[advancements={status_effect_dimitra:double_damage=true}] store result storage constructor:this stat.damage.value float 1 run data get storage constructor:this stat.damage.value 1.2

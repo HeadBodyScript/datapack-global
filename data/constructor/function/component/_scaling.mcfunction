@@ -1,3 +1,6 @@
+# empty array = no scaling, return the base value (otherwise the `scaling` of the previous component is used)
+execute unless data storage constructor:this array[0] run return run scoreboard players get #scaling RETURN
+
 # data remove storage constructor:this scaling
 data modify storage constructor:this scaling set from storage constructor:this array[0]
 # tellraw @a ["\n",{"storage":"constructor:this","nbt":"scaling"},"\n"]
