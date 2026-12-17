@@ -15,8 +15,11 @@ All the features and rules will be explained in this file
  ┃ ┃ ┃ ┗ 📜damage.mcfunction
  ┃ ┃ ┣ 📂resource
  ┃ ┃ ┃ ┣ 📜.switch.mcfunction
+ ┃ ┃ ┃ ┣ 📜accumulated_souls.mcfunction
  ┃ ┃ ┃ ┣ 📜energy.mcfunction
- ┃ ┃ ┃ ┗ 📜mana.mcfunction
+ ┃ ┃ ┃ ┣ 📜mana.mcfunction
+ ┃ ┃ ┃ ┣ 📜_not_enough.mcfunction
+ ┃ ┃ ┃ ┗ 📜_pay.mcfunction // removes the cost from the player, fails if the player does not have enough
  ┃ ┃ ┣ 📂sort
  ┃ ┃ ┃ ┣ 📜haste.mcfunction
  ┃ ┃ ┃ ┣ 📜multiplicative.mcfunction
@@ -155,7 +158,13 @@ If the haste is negative the formula is used in reverse: {seconds} * (100 + {-ha
 - `recursion` adds everything in `scaling` together and ignores `sort`
 - `on_hit`: `value` is the amount of stacks, other sources (phantom) add to it. `"fixed": true` only uses `value`
 - `crit`: `modified_value` is the bonus damage. The `crit_chance` and `crit_damage` `value` are in % (50.0 = 50%)
-- `resource`: the constructor only calculates the cost, `component/resource/.switch` removes it from the player
+- `resource`: the default constructor calculates the cost and removes it from the player. Do not remove it again in the ability
+  - if the player does not have enough, the constructor fails (`global:success success` = 0b), nothing is removed and nothing else is calculated
+  - efficiency can remove 90% at most, and an ability with a cost always costs at least 1. The player pays a whole number (7.5 = 7)
+  - `"sort"` is what the player pays with: `mana`, `energy` or `accumulated_souls`
+  - `"spend": false` only calculates the cost (gather uses this, it gives mana)
+  - mobs and bosses do not pay
+- projectiles and status effects save `damage`, `crit` and `range` * 1000 in their scoreboard, so decimals are not lost. Read them with `float 0.001`
 
 # tests
 `/function _testing:test_scripts/constructor` tests every rule in this file

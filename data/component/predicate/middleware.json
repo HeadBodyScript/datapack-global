@@ -3,7 +3,7 @@
   "value": {
     "type": "minecraft:storage",
     "storage": "constructor:this",
-    "path": "by_uuid.value"
+    "path": "middleware.value"
   },
   "range": 0
 }
