@@ -1,11 +1,11 @@
 {
-  "condition": "minecraft:value_check",
+  "type": "minecraft:int_value_check",
   "value": {
     "type": "minecraft:storage",
     "storage": "constructor:this",
     "path": "middleware.value"
   },
-  "range": {
+  "test": {
     "min": 0,
     "max": {
       "type": "minecraft:storage",
