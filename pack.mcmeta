@@ -2,21 +2,7 @@
   "pack": {
     "description": "    §8« Optifine / EMF / ETF »§r\n§7Data = §k(12/7/77)",
     "pack_format": 128,
-    "supported_formats": 128,
     "min_format": 128,
-    "max_format": 128
-  },
-  "overlays": {
-    "entries": [
-      {
-        "directory": "mcv_21_11",
-        "formats": {
-          "min_inclusive": 94,
-          "max_inclusive": 94
-        },
-        "min_format": 94,
-        "max_format": 94
-      }
-    ]
+    "max_format": 129
   }
 }

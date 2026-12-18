@@ -1,7 +1,7 @@
 {
-  "condition": "minecraft:random_chance",
+  "type": "minecraft:random_chance",
   "chance": {
     "type": "minecraft:constant",
-    "value": 0.50
+    "value": 0.5
   }
 }
