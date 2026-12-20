@@ -1,5 +1,0 @@
-{
-  "condition": "minecraft:time_check",
-  "period": 100,
-  "value": 10
-}

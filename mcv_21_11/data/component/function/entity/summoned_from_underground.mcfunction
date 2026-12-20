@@ -1,4 +1,0 @@
-tp @s ~ ~0.05 ~
-execute align y if block ~ ~ ~ #global:can_penetrate run tag @s remove entity.global.summoned_from_underground
-execute align y if block ~ ~1 ~ #global:can_penetrate run return run particle block{block_state:{id:stone}} ~ ~1 ~ 0.3 0.3 0.3 0 10
-execute align y if block ~ ~2 ~ #global:can_penetrate run return run particle block{block_state:{id:stone}} ~ ~2 ~ 0.3 0.3 0.3 0 10
