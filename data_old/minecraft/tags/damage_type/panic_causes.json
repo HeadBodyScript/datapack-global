@@ -1,0 +1,22 @@
+{
+  "values": [
+    "#global:is_arrow",
+    "#global:is_dragon_breath",
+    "#global:is_explosion",
+    "#global:is_fireball",
+    "#global:is_fireworks",
+    "#global:is_indirect_magic",
+    "#global:is_magic",
+    "#global:is_mob_attack",
+    "#global:is_mob_projectile",
+    "#global:is_player_explosion",
+    "#global:is_sonic_boom",
+    "#global:is_sting",
+    "#global:is_thrown",
+    "#global:is_trident",
+    "#global:is_unattributed_fireball",
+    "#global:is_wind_charge",
+    "#global:is_wither",
+    "#global:is_wither_skull"
+  ]
+}

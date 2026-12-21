@@ -1,0 +1,3 @@
+advancement revoke @s only component:prevent_consume_item
+function component:prevent_consume_item/weapon.mainhand
+function component:prevent_consume_item/weapon.offhand

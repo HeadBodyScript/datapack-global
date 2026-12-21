@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:floor",
+  "input": {
+    "type": "minecraft:div",
+    "left": {
+      "type": "minecraft:round",
+      "input": {
+        "type": "minecraft:mul",
+        "inputs": [
+          {
+            "type": "minecraft:mul",
+            "inputs": [
+              {
+                "type": "minecraft:storage",
+                "storage": "constructor:this",
+                "path": "stat.damage.modified_value",
+                "fallback": 0
+              },
+              {
+                "type": "minecraft:div",
+                "left": {
+                  "type": "minecraft:storage",
+                  "storage": "constructor:this",
+                  "path": "calc.crit_damage",
+                  "fallback": 0
+                },
+                "right": 100
+              },
+              {
+                "type": "minecraft:storage",
+                "storage": "constructor:this",
+                "path": "calc.crit_count",
+                "fallback": 0
+              }
+            ]
+          },
+          1000
+        ]
+      }
+    },
+    "right": 10
+  }
+}

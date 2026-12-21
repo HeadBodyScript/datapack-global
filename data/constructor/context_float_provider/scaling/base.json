@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:storage",
+      "storage": "constructor:this",
+      "path": "calc.base",
+      "fallback": 0
+    },
+    {
+      "type": "minecraft:storage",
+      "storage": "constructor:this",
+      "path": "calc.multiplier",
+      "fallback": 1
+    }
+  ]
+}

@@ -7,12 +7,33 @@ All the features and rules will be explained in this file
 
 # file tree
 📦constructor
+ ┣ 📂context_float_provider // ALL the math of the components, the functions only collect the data
+ ┃ ┣ 📂component // 1 provider per component, returns the result * 100 (except chance, crit/once: how many times)
+ ┃ ┃ ┣ 📂crit
+ ┃ ┃ ┃ ┣ 📜chance.json // crit_chance with override "scaling"
+ ┃ ┃ ┃ ┣ 📜damage.json // crit_damage with override "scaling"
+ ┃ ┃ ┃ ┗ 📜once.json // traditional crit, max 1 time
+ ┃ ┃ ┣ 📜chance.json // how many times calc.chance (in %) passed: 250% = 2, and 50% chance for another 1
+ ┃ ┃ ┣ 📜cooldown.json
+ ┃ ┃ ┣ 📜crit.json
+ ┃ ┃ ┣ 📜damage.json
+ ┃ ┃ ┣ 📜duration.json
+ ┃ ┃ ┣ 📜on_hit.json
+ ┃ ┃ ┣ 📜range.json
+ ┃ ┃ ┣ 📜recursion.json
+ ┃ ┃ ┗ 📜resource.json
+ ┃ ┗ 📂scaling // applies the `scaling` list (calc.scaling) to the default value (calc.base * calc.multiplier)
+ ┃   ┣ 📂amount // N.json = stat * scaling of object N
+ ┃   ┣ 📂step // N.json = the value after object N, uses the sort of object N. step/1 starts at base
+ ┃   ┣ 📜base.json
+ ┃   ┣ 📜result.json // the value after the last step, never negative
+ ┃   ┗ 📜sum.json // every amount added together, sort is ignored (recursion)
  ┣ 📂function
  ┃ ┣ 📂component // called in the constructor. Grouped into their own type to allow unique features per type. 
  ┃ ┃ ┣ 📂crit
- ┃ ┃ ┃ ┣ 📜chance.mcfunction
+ ┃ ┃ ┃ ┣ 📜chance.mcfunction // sets calc.chance
  ┃ ┃ ┃ ┣ 📜count.mcfunction
- ┃ ┃ ┃ ┗ 📜damage.mcfunction
+ ┃ ┃ ┃ ┗ 📜damage.mcfunction // sets calc.crit_damage
  ┃ ┃ ┣ 📂resource
  ┃ ┃ ┃ ┣ 📜.switch.mcfunction
  ┃ ┃ ┃ ┣ 📜accumulated_souls.mcfunction
@@ -20,11 +41,6 @@ All the features and rules will be explained in this file
  ┃ ┃ ┃ ┣ 📜mana.mcfunction
  ┃ ┃ ┃ ┣ 📜_not_enough.mcfunction
  ┃ ┃ ┃ ┗ 📜_pay.mcfunction // removes the cost from the player, fails if the player does not have enough
- ┃ ┃ ┣ 📂sort
- ┃ ┃ ┃ ┣ 📜haste.mcfunction
- ┃ ┃ ┃ ┣ 📜multiplicative.mcfunction
- ┃ ┃ ┃ ┣ 📜multiplicative_inverse.mcfunction
- ┃ ┃ ┃ ┗ 📜percentage_of.mcfunction
  ┃ ┃ ┣ 📜cooldown.mcfunction
  ┃ ┃ ┣ 📜crit.mcfunction
  ┃ ┃ ┣ 📜damage.mcfunction
@@ -35,9 +51,8 @@ All the features and rules will be explained in this file
  ┃ ┃ ┣ 📜resource.mcfunction
  ┃ ┃ ┣ 📜stack.mcfunction
  ┃ ┃ ┣ 📜status.mcfunction
- ┃ ┃ ┣ 📜_round.mcfunction
- ┃ ┃ ┣ 📜_scaling.mcfunction // loops through `scaling`
- ┃ ┃ ┗ 📜_sort.mcfunction
+ ┃ ┃ ┣ 📜_scaling.mcfunction // loops through `scaling`, adds the stat of the player and the sort as a number to calc.scaling
+ ┃ ┃ ┗ 📜_sort.mcfunction // the sort as a number, a provider can not read a string
  ┃ ┣ 📂constructor // the constructor. Here the @data will be dissected. Each component has a return value that is stored as `stat.{type}.modified_value` and should be saved as a `float`
  ┃ ┃ ┣ 📜basic.mcfunction
  ┃ ┃ ┣ 📜default.mcfunction
@@ -154,7 +169,9 @@ If the haste is negative the formula is used in reverse: {seconds} * (100 + {-ha
 - `cooldown` and `duration`: `value` is in seconds, `modified_value` is in ticks (60 seconds = 1200.0)
 - `scaling` is applied from first to last, every sort changes the result of the previous one. `[additive 50, multiplicative 50]` on 10 = (10 + 50) + 50% = 90
 - results are never negative. `multiplicative` can remove 90% at most
-- values and results have 2 decimals. Sorts that use a % round it down to a whole %
+- results have 2 decimals, the rest is cut off (26.666 = 26.66). The math in between uses decimals, a % is not rounded to a whole %
+- `scaling` can have at most 5 objects, the rest is ignored (debug shows a message). To allow more: add `amount/6.json` and `step/6.json` (copy 5 and change the index and the step it uses) and let `result.json` and `sum.json` use 6
+- the math is done by the providers in `context_float_provider`, with `compute default float <provider>`. A provider can not run get_stat or read a string, so `component/_scaling` adds the stat of the player (`stat`) and the sort as a number (`sort_id`) to every object of `calc.scaling` first
 - `recursion` adds everything in `scaling` together and ignores `sort`
 - `on_hit`: `value` is the amount of stacks, other sources (phantom) add to it. `"fixed": true` only uses `value`
 - `crit`: `modified_value` is the bonus damage. The `crit_chance` and `crit_damage` `value` are in % (50.0 = 50%)

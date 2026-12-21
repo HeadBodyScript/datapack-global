@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:min",
+  "inputs": [
+    1,
+    "constructor:component/chance"
+  ]
+}

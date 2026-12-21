@@ -11,19 +11,12 @@
 execute store result score #crit.count LOCAL run function constructor:component/crit/count
 execute unless score #crit.count LOCAL matches 1.. run return 0
 
-# crit damage in %
-execute store result score #crit.damage LOCAL run function constructor:component/crit/damage
+# calc.crit_damage = crit damage in % || calc.crit_count = how many times it crits
+function constructor:component/crit/damage
+execute store result storage constructor:this calc.crit_count int 1 run scoreboard players get #crit.count LOCAL
+execute store result score #crit RETURN run compute default float constructor:component/crit
 
-# damage * 100 (rounded, see _round)
-execute store result score #crit RETURN run data get storage constructor:this stat.damage.modified_value 1000
-scoreboard players operation #crit RETURN += #5 CONST
-scoreboard players operation #crit RETURN /= #10 CONST
-
-scoreboard players operation #crit RETURN *= #crit.damage LOCAL
-scoreboard players operation #crit RETURN /= #100 CONST
-scoreboard players operation #crit RETURN *= #crit.count LOCAL
-
-execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.crit_damage","with":[{"score":{"objective":"RETURN","name":"#crit"}}]}," * 100 (",{"score":{"objective":"LOCAL","name":"#crit.damage"}},"% x",{"score":{"objective":"LOCAL","name":"#crit.count"}},")"]
+execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.crit_damage","with":[{"score":{"objective":"RETURN","name":"#crit"}}]}," * 100 (",{"storage":"constructor:this","nbt":"calc.crit_damage"},"% x",{"score":{"objective":"LOCAL","name":"#crit.count"}},")"]
 
 # no bonus damage = no entry in the list
 execute unless score #crit RETURN matches 1.. run return 0

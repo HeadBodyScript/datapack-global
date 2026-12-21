@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:max",
+  "inputs": [
+    0,
+    {
+      "type": "minecraft:add",
+      "inputs": [
+        "constructor:scaling/amount/1",
+        "constructor:scaling/amount/2",
+        "constructor:scaling/amount/3",
+        "constructor:scaling/amount/4",
+        "constructor:scaling/amount/5"
+      ]
+    }
+  ]
+}

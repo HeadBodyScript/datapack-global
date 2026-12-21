@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:int_value_check",
+  "value": {
+    "type": "minecraft:storage",
+    "storage": "constructor:this",
+    "path": "health"
+  },
+  "test": {
+    "min": 0,
+    "max": 1
+  }
+}

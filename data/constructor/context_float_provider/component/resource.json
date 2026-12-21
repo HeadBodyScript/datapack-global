@@ -1,0 +1,56 @@
+{
+  "type": "minecraft:floor",
+  "input": {
+    "type": "minecraft:div",
+    "left": {
+      "type": "minecraft:round",
+      "input": {
+        "type": "minecraft:mul",
+        "inputs": [
+          {
+            "type": "minecraft:max",
+            "inputs": [
+              "constructor:scaling/result",
+              {
+                "type": "minecraft:conditional",
+                "condition": {
+                  "type": "minecraft:float_value_check",
+                  "value": {
+                    "type": "minecraft:storage",
+                    "storage": "constructor:this",
+                    "path": "stat.resource.value",
+                    "fallback": 0
+                  },
+                  "test": {
+                    "min": 0.01
+                  }
+                },
+                "on_true": {
+                  "type": "minecraft:max",
+                  "inputs": [
+                    {
+                      "type": "minecraft:mul",
+                      "inputs": [
+                        {
+                          "type": "minecraft:storage",
+                          "storage": "constructor:this",
+                          "path": "stat.resource.value",
+                          "fallback": 0
+                        },
+                        0.1
+                      ]
+                    },
+                    1
+                  ]
+                },
+                "on_false": 0
+              }
+            ]
+          },
+          1000
+        ]
+      }
+    },
+    "right": 10
+  }
+}

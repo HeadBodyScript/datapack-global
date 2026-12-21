@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:floor",
+  "input": {
+    "type": "minecraft:div",
+    "left": {
+      "type": "minecraft:round",
+      "input": {
+        "type": "minecraft:mul",
+        "inputs": [
+          {
+            "type": "minecraft:add",
+            "inputs": [
+              {
+                "type": "minecraft:storage",
+                "storage": "constructor:this",
+                "path": "stat.on_hit.value",
+                "fallback": 0
+              },
+              {
+                "type": "minecraft:conditional",
+                "condition": {
+                  "type": "minecraft:int_value_check",
+                  "value": {
+                    "type": "minecraft:storage",
+                    "storage": "constructor:this",
+                    "path": "stat.on_hit.fixed",
+                    "fallback": 0
+                  },
+                  "test": 1
+                },
+                "on_true": 0,
+                "on_false": {
+                  "type": "minecraft:conditional",
+                  "condition": {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:type_specific/player": {
+                        "advancements": {
+                          "arcane_dimitra:passive/phantom/default": true
+                        }
+                      }
+                    }
+                  },
+                  "on_true": 1,
+                  "on_false": 0
+                }
+              }
+            ]
+          },
+          1000
+        ]
+      }
+    },
+    "right": 10
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:max",
+  "inputs": [
+    0,
+    {
+      "type": "minecraft:floor",
+      "input": {
+        "type": "minecraft:add",
+        "inputs": [
+          {
+            "type": "minecraft:div",
+            "left": {
+              "type": "minecraft:storage",
+              "storage": "constructor:this",
+              "path": "calc.chance",
+              "fallback": 0
+            },
+            "right": 100
+          },
+          {
+            "type": "minecraft:uniform",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      }
+    }
+  ]
+}

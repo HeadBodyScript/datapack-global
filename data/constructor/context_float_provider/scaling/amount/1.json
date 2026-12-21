@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:storage",
+      "storage": "constructor:this",
+      "path": "calc.scaling[0].stat",
+      "fallback": 0
+    },
+    {
+      "type": "minecraft:storage",
+      "storage": "constructor:this",
+      "path": "calc.scaling[0].scaling",
+      "fallback": 0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#global:is_player_attack",
+    "#global:is_spear",
+    "#global:is_mace_smash"
+  ]
+}

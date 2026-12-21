@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#global:is_fireworks",
+    "#global:is_explosion",
+    "#global:is_player_explosion",
+    "#global:is_bad_respawn_point"
+  ]
+}

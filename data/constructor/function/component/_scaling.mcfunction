@@ -1,28 +1,19 @@
-# requires: #scaling RETURN = the default value * 100
 # requires: constructor:this array = [{"type": "total_attack_damage", "scaling": 1.0, "sort": "additive"}]
-# applies every object of the list to #scaling RETURN, from first to last. Returns the result * 100
+# requires: constructor:this calc.scaling = [] (every component resets calc before this)
+# adds every object of the list to calc.scaling, with `stat` = the stat of the player and `sort_id` = the sort as a number
+# the math happens in context_float_provider/scaling: a provider can not run get_stat or read a string, so that is done here
 
-# list is done (or was empty), a result can never be negative
-execute unless data storage constructor:this array[0] if score #scaling RETURN matches ..-1 run return 0
-execute unless data storage constructor:this array[0] run return run scoreboard players get #scaling RETURN
+# list is done (or was empty). A provider can only read a fixed amount of objects
+execute unless data storage constructor:this array[0] if data storage constructor:this calc.scaling[5] if data storage config:debug {debug:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"text":"scaling has more than 5 objects, only the first 5 are used: ","color":"red"},{"storage":"constructor:this","nbt":"calc.scaling"}]
+execute unless data storage constructor:this array[0] run return 1
 
 data modify storage constructor:this scaling set from storage constructor:this array[0]
 data remove storage constructor:this array[0]
 
-# #scaling.stat = the stat of the player || #scaling.effect = `scaling` * 100 (rounded, see _round)
-execute store result score #scaling.stat LOCAL run function constructor:get_stat/_switch
-execute store result score #scaling.effect LOCAL run data get storage constructor:this scaling.scaling 1000
-scoreboard players operation #scaling.effect LOCAL += #5 CONST
-scoreboard players operation #scaling.effect LOCAL /= #10 CONST
+execute store result storage constructor:this scaling.stat int 1 run function constructor:get_stat/_switch
+execute store result storage constructor:this scaling.sort_id int 1 run function constructor:component/_sort
+data modify storage constructor:this calc.scaling append from storage constructor:this scaling
 
-# #scaling LOCAL = stat * scaling * 100 (used to add or subtract)
-# #scaling.percent LOCAL = stat * scaling as a whole % (used by every sort that works with a %)
-scoreboard players operation #scaling LOCAL = #scaling.stat LOCAL
-scoreboard players operation #scaling LOCAL *= #scaling.effect LOCAL
-scoreboard players operation #scaling.percent LOCAL = #scaling LOCAL
-scoreboard players operation #scaling.percent LOCAL /= #100 CONST
+execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"storage":"constructor:this","nbt":"scaling"}]
 
-execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"storage":"constructor:this","nbt":"scaling"}," stat: ",{"score":{"objective":"LOCAL","name":"#scaling.stat"}}]
-
-function constructor:component/_sort
 return run function constructor:component/_scaling

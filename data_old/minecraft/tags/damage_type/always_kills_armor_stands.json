@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#global:is_arrow",
+    "#global:is_trident",
+    "#global:is_fireball",
+    "#global:is_wither_skull",
+    "#global:is_wind_charge"
+  ]
+}

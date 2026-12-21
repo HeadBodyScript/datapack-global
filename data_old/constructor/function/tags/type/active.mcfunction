@@ -1,0 +1,1 @@
+execute if data storage constructor:this enchantments{"arcane_dimitra:passive/sheen":1} unless score @s arcane.dimitra.cooldown_remaining.sheen matches 1.. run advancement grant @s only arcane_dimitra:passive/sheen/default

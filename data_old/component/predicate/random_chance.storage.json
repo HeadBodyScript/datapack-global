@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:random_chance",
+  "chance": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:from_int",
+        "input": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "PARSE"
+        }
+      },
+      0.01
+    ]
+  }
+}

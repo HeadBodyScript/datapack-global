@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:floor",
+  "input": {
+    "type": "minecraft:div",
+    "left": {
+      "type": "minecraft:round",
+      "input": {
+        "type": "minecraft:mul",
+        "inputs": [
+          "constructor:scaling/result",
+          1000
+        ]
+      }
+    },
+    "right": 10
+  }
+}

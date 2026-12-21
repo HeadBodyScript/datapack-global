@@ -1,0 +1,9 @@
+{
+    "values": [
+        "#global:type/hostile",
+        "minecraft:cave_spider",
+        "minecraft:piglin",
+        "minecraft:spider",
+        "minecraft:zombified_piglin"
+    ]
+}

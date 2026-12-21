@@ -1,0 +1,7 @@
+{
+  "values": [
+    "#global:is_falling_anvil",
+    "#global:is_falling_block",
+    "#global:is_falling_stalactite"
+  ]
+}

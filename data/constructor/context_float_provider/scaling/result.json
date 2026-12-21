@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:max",
+  "inputs": [
+    0,
+    "constructor:scaling/step/5"
+  ]
+}

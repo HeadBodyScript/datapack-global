@@ -1,0 +1,185 @@
+{
+  "type": "minecraft:number_dispatcher",
+  "cases": [
+    {
+      "condition": {
+        "type": "minecraft:int_value_check",
+        "value": {
+          "type": "minecraft:storage",
+          "storage": "constructor:this",
+          "path": "calc.scaling[2].sort_id",
+          "fallback": -1
+        },
+        "test": 0
+      },
+      "value": {
+        "type": "minecraft:add",
+        "inputs": [
+          "constructor:scaling/step/2",
+          "constructor:scaling/amount/3"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "type": "minecraft:int_value_check",
+        "value": {
+          "type": "minecraft:storage",
+          "storage": "constructor:this",
+          "path": "calc.scaling[2].sort_id",
+          "fallback": -1
+        },
+        "test": 2
+      },
+      "value": {
+        "type": "minecraft:mul",
+        "inputs": [
+          "constructor:scaling/step/2",
+          {
+            "type": "minecraft:max",
+            "inputs": [
+              0.1,
+              {
+                "type": "minecraft:add",
+                "inputs": [
+                  1,
+                  {
+                    "type": "minecraft:div",
+                    "left": "constructor:scaling/amount/3",
+                    "right": 100
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "condition": {
+        "type": "minecraft:int_value_check",
+        "value": {
+          "type": "minecraft:storage",
+          "storage": "constructor:this",
+          "path": "calc.scaling[2].sort_id",
+          "fallback": -1
+        },
+        "test": 5
+      },
+      "value": {
+        "type": "minecraft:conditional",
+        "condition": {
+          "type": "minecraft:float_value_check",
+          "value": "constructor:scaling/amount/3",
+          "test": {
+            "min": 0
+          }
+        },
+        "on_true": {
+          "type": "minecraft:div",
+          "left": "constructor:scaling/step/2",
+          "right": {
+            "type": "minecraft:add",
+            "inputs": [
+              1,
+              {
+                "type": "minecraft:div",
+                "left": "constructor:scaling/amount/3",
+                "right": 100
+              }
+            ]
+          }
+        },
+        "on_false": {
+          "type": "minecraft:mul",
+          "inputs": [
+            "constructor:scaling/step/2",
+            {
+              "type": "minecraft:sub",
+              "left": 1,
+              "right": {
+                "type": "minecraft:div",
+                "left": "constructor:scaling/amount/3",
+                "right": 100
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": {
+        "type": "minecraft:int_value_check",
+        "value": {
+          "type": "minecraft:storage",
+          "storage": "constructor:this",
+          "path": "calc.scaling[2].sort_id",
+          "fallback": -1
+        },
+        "test": 3
+      },
+      "value": {
+        "type": "minecraft:mul",
+        "inputs": [
+          "constructor:scaling/step/2",
+          {
+            "type": "minecraft:max",
+            "inputs": [
+              0,
+              {
+                "type": "minecraft:sub",
+                "left": 1,
+                "right": {
+                  "type": "minecraft:div",
+                  "left": "constructor:scaling/amount/3",
+                  "right": 100
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "condition": {
+        "type": "minecraft:int_value_check",
+        "value": {
+          "type": "minecraft:storage",
+          "storage": "constructor:this",
+          "path": "calc.scaling[2].sort_id",
+          "fallback": -1
+        },
+        "test": 4
+      },
+      "value": {
+        "type": "minecraft:mul",
+        "inputs": [
+          "constructor:scaling/step/2",
+          {
+            "type": "minecraft:div",
+            "left": "constructor:scaling/amount/3",
+            "right": 100
+          }
+        ]
+      }
+    },
+    {
+      "condition": {
+        "type": "minecraft:int_value_check",
+        "value": {
+          "type": "minecraft:storage",
+          "storage": "constructor:this",
+          "path": "calc.scaling[2].sort_id",
+          "fallback": -1
+        },
+        "test": 1
+      },
+      "value": {
+        "type": "minecraft:sub",
+        "left": "constructor:scaling/step/2",
+        "right": "constructor:scaling/amount/3"
+      }
+    }
+  ],
+  "default": "constructor:scaling/step/2"
+}

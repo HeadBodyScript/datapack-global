@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:time_check",
+  "clock": "minecraft:overworld",
+  "period": 100,
+  "value": 10
+}

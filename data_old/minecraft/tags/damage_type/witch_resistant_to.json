@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#global:is_magic",
+    "#global:is_indirect_magic",
+    "#global:is_sonic_boom",
+    "#global:is_thorns"
+  ]
+}
