@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:ender_pearl",
-    "global:ender_pearl_crit",
-    "global:ender_pearl_on_hit"
+    "global:ender_pearl/default",
+    "global:ender_pearl/crit",
+    "global:ender_pearl/on_hit"
   ]
 }

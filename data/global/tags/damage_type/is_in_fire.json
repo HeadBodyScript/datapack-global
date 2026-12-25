@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:in_fire",
-    "global:in_fire_crit",
-    "global:in_fire_on_hit"
+    "global:in_fire/default",
+    "global:in_fire/crit",
+    "global:in_fire/on_hit"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:player_explosion",
-    "global:player_explosion_crit",
-    "global:player_explosion_on_hit"
+    "global:player_explosion/default",
+    "global:player_explosion/crit",
+    "global:player_explosion/on_hit"
   ]
 }

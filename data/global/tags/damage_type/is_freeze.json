@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:freeze",
-    "global:freeze_crit",
-    "global:freeze_on_hit"
+    "global:freeze/default",
+    "global:freeze/crit",
+    "global:freeze/on_hit"
   ]
 }

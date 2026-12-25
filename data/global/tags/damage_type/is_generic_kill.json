@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:generic_kill",
-    "global:generic_kill_crit",
-    "global:generic_kill_on_hit"
+    "global:generic_kill/default",
+    "global:generic_kill/crit",
+    "global:generic_kill/on_hit"
   ]
 }

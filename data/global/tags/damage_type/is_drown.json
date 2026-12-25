@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:drown",
-    "global:drown_crit",
-    "global:drown_on_hit"
+    "global:drown/default",
+    "global:drown/crit",
+    "global:drown/on_hit"
   ]
 }

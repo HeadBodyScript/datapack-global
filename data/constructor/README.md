@@ -120,11 +120,11 @@ All the features and rules will be explained in this file
 
 
 These are the data values
-data modify storage config.constructor:template macro set value {"value": 0.0, "type": "player_attack", "UUID": 0 }
+data modify storage config.constructor:template macro set value {"value": 0.0, "damage_type": "player_attack", "damage_sort": "default", "UUID": 0 }
 data modify storage constructor:this macro set value []
 data modify storage config.constructor:template stat set value {\
-	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
-	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
+	"damage":         {"bool": false, "value": 0.0, "damage_type": "player_attack", "damage_sort": "default", "scaling": []},\
+	"crit":           {"bool": false, "value": 0.0, \
         "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
         "crit_damage": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_damage", "scaling": 1.0}]}},\
 	"on_hit":      	  {"bool": false, "value": 0.0, "fixed": false},\
@@ -144,10 +144,11 @@ I will now explain how `config.constructor:template stat` is constructed
 We have the main values `damage`, `crit`, `on_hit`, `recursion`, `cooldown`, `duration`, `range`, `resource`, `tags`
 Inside each of these (except `tags`) there is a `"bool": true/false`. true = the constructor will calculate this component. false = this component is ignore. This is used to avoid calculating things that don't need to be calculated and reduces stress on the system
 Next there is `"value": 0.0` this is the default value of this stat
-Inside of `damage` and `crit` there is a string called `"type": "player_attack"` this is the damage type that will be applied to the target
+Inside of `damage` there is a string called `"damage_type": "player_attack"`, this is the damage type that will be applied to the target, and `"damage_sort": "default"` (`default`, `crit` or `on_hit`). The damage dealt is `global:<damage_type>/<damage_sort>` (see `global/damage_type/<damage_type>/<damage_sort>.json`)
+`crit` has no damage type of its own: the crit is added to the damage object (see technical details)
 `"scaling": []` is a list where each item has a `type`, `scaling` and `sort`. The `type` refers to the stat that will be used in the calculation. `scaling` is a float that describes how effective the value from `type` is. `sort` is used to identify if the value from `"scaling": []` should be added `+` (additive), subtracted `-` (subtractive), multiplied `*` (multiplicative), devided `/` (multiplicative_inverse), percentage of `%` (percentage_of), haste `` by/from the main value
 example:
-> "damage":         {"bool": false, "value": 2.0, "type": "player_attack", "scaling": [{"type": "attack_damage", "scaling": 0.5, "sort": "additive"}]}
+> "damage":         {"bool": false, "value": 2.0, "damage_type": "player_attack", "damage_sort": "default", "scaling": [{"type": "attack_damage", "scaling": 0.5, "sort": "additive"}]}
 > The player has 10 "attack_damage"
 > (10 * 0.5) + 2 = 7
 if no sort is provided, default to `additive` even if it doesn't make sense
@@ -175,6 +176,8 @@ If the haste is negative the formula is used in reverse: {seconds} * (100 + {-ha
 - `recursion` adds everything in `scaling` together and ignores `sort`
 - `on_hit`: `value` is the amount of stacks, other sources (phantom) add to it. `"fixed": true` only uses `value`
 - `crit`: `modified_value` is the bonus damage. The `crit_chance` and `crit_damage` `value` are in % (50.0 = 50%)
+  - the crit does not add a new object to `constructor:this macro`. Its bonus damage is added to the `value` of the damage object (`macro[-1]`) and that object gets `"damage_sort": "crit"`, so the whole hit is dealt as `global:<damage_type>/crit`. No crit = the object keeps its own `damage_sort`
+  - `macro/from_projectile` does the same with the scores of the projectile
 - `resource`: the default constructor calculates the cost and removes it from the player. Do not remove it again in the ability
   - if the player does not have enough, the constructor fails (`global:success success` = 0b), nothing is removed and nothing else is calculated
   - efficiency can remove 90% at most, and an ability with a cost always costs at least 1. The player pays a whole number (7.5 = 7)

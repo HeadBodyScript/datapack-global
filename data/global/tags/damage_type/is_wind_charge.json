@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:wind_charge",
-    "global:wind_charge_crit",
-    "global:wind_charge_on_hit"
+    "global:wind_charge/default",
+    "global:wind_charge/crit",
+    "global:wind_charge/on_hit"
   ]
 }

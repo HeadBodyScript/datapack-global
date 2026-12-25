@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:in_wall",
-    "global:in_wall_crit",
-    "global:in_wall_on_hit"
+    "global:in_wall/default",
+    "global:in_wall/crit",
+    "global:in_wall/on_hit"
   ]
 }

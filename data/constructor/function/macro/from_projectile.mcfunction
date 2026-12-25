@@ -9,14 +9,15 @@ $execute unless entity @n[tag=$(tag)] run return fail
 
 # damage
 data modify storage constructor:this macro append from storage config.constructor:template macro
-$data modify storage constructor:this macro[-1].type set from storage $(config) stat.damage.type
+$data modify storage constructor:this macro[-1].damage_type set from storage $(config) stat.damage.damage_type
+$data modify storage constructor:this macro[-1].damage_sort set from storage $(config) stat.damage.damage_sort
 $execute store result storage constructor:this macro[-1].UUID int 1 run scoreboard players get @n[tag=$(tag)] owner.global.uuid
 $execute store result storage constructor:this macro[-1].value float 0.001 run scoreboard players get @n[tag=$(tag)] projectile.global.damage
 
-# crit
+# crit: added to the damage object (same as component/crit), damage_sort = crit
 $execute unless score @n[tag=$(tag)] projectile.global.crit matches 1.. run return 1
-data modify storage constructor:this macro append from storage config.constructor:template macro
-$data modify storage constructor:this macro[-1].type set from storage $(config) stat.crit.type
-$execute store result storage constructor:this macro[-1].UUID int 1 run scoreboard players get @n[tag=$(tag)] owner.global.uuid
-$execute store result storage constructor:this macro[-1].value float 0.001 run scoreboard players get @n[tag=$(tag)] projectile.global.crit
+$scoreboard players operation #crit.total LOCAL = @n[tag=$(tag)] projectile.global.damage
+$scoreboard players operation #crit.total LOCAL += @n[tag=$(tag)] projectile.global.crit
+execute store result storage constructor:this macro[-1].value float 0.001 run scoreboard players get #crit.total LOCAL
+data modify storage constructor:this macro[-1].damage_sort set value "crit"
 return 1

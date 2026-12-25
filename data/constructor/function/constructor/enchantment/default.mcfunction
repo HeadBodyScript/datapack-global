@@ -3,8 +3,8 @@
 # returns 1. Fails if the player can not pay the cost, nothing else is calculated then
 function constructor:constructor/enchantment/_setup
 
-execute if data storage constructor:this enchantments{"arcane_dimitra:passive/arcane_transmutation":1} run data modify storage constructor:this stat.damage.type set value "magic"
-execute if data storage constructor:this enchantments{"arcane_dimitra:passive/arcane_transmutation":1} run data modify storage constructor:this stat.crit.type set value "magic"
+# the crit is added to the damage object, so it uses this damage_type too
+execute if data storage constructor:this enchantments{"arcane_dimitra:passive/arcane_transmutation":1} run data modify storage constructor:this stat.damage.damage_type set value "magic"
 
 data modify storage global:success success set value 1b
 

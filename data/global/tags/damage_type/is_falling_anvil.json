@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:falling_anvil",
-    "global:falling_anvil_crit",
-    "global:falling_anvil_on_hit"
+    "global:falling_anvil/default",
+    "global:falling_anvil/crit",
+    "global:falling_anvil/on_hit"
   ]
 }

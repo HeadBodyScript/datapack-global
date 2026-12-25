@@ -18,11 +18,16 @@ execute store result score #crit RETURN run compute default float constructor:co
 
 execute if data storage config:debug {debug:1b,calculation:1b} run tellraw @s [{"translate":"admin.debug.prefix"},{"translate":"misc.dimitra.crit_damage","with":[{"score":{"objective":"RETURN","name":"#crit"}}]}," * 100 (",{"storage":"constructor:this","nbt":"calc.crit_damage"},"% x",{"score":{"objective":"LOCAL","name":"#crit.count"}},")"]
 
-# no bonus damage = no entry in the list
+# no bonus damage = the damage object stays as it is
 execute unless score #crit RETURN matches 1.. run return 0
+# no damage object to add the crit to (stat.damage.bool is false)
+execute unless data storage constructor:this macro[-1] run return run scoreboard players get #crit RETURN
 
-# add the crit as a new object to the list, macro[-1] = the object that was just added
-data modify storage constructor:this macro append from storage config.constructor:template macro
-data modify storage constructor:this macro[-1].UUID set from storage constructor:this UUID
-data modify storage constructor:this macro[-1].type set from storage constructor:this stat.crit.type
-execute store result storage constructor:this macro[-1].value float 0.01 run return run scoreboard players get #crit RETURN
+# add the crit to the damage object (macro[-1], added by component/damage) instead of adding a new object
+# value = (damage * 100 + crit * 100) / 100 || damage_type stays the same || damage_sort = crit
+# #damage.value LOCAL is set by component/damage
+scoreboard players operation #crit.total LOCAL = #damage.value LOCAL
+scoreboard players operation #crit.total LOCAL += #crit RETURN
+execute store result storage constructor:this macro[-1].value float 0.01 run scoreboard players get #crit.total LOCAL
+data modify storage constructor:this macro[-1].damage_sort set value "crit"
+return run scoreboard players get #crit RETURN

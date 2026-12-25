@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:cramming",
-    "global:cramming_crit",
-    "global:cramming_on_hit"
+    "global:cramming/default",
+    "global:cramming/crit",
+    "global:cramming/on_hit"
   ]
 }

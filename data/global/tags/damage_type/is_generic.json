@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:generic",
-    "global:generic_crit",
-    "global:generic_on_hit"
+    "global:generic/default",
+    "global:generic/crit",
+    "global:generic/on_hit"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "values": [
-    "global:player_attack",
-    "global:mob_attack"
+    "global:player_attack/default",
+    "global:mob_attack/default"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:sting",
-    "global:sting_crit",
-    "global:sting_on_hit"
+    "global:sting/default",
+    "global:sting/crit",
+    "global:sting/on_hit"
   ]
 }

@@ -1,5 +1,6 @@
 # deals every object in the list `constructor:this macro` to @s
-# [{"value": 10.0, "type": "player_attack", "UUID": 1},{"value": 5.0, "type": "player_attack", "UUID": 1}]
+# [{"value": 10.0, "damage_type": "player_attack", "damage_sort": "default", "UUID": 1},{"value": 15.0, "damage_type": "magic", "damage_sort": "crit", "UUID": 1}]
+# every object deals `global:<damage_type>/<damage_sort>`
 
 # loop through a copy, the same macro can be used on multiple targets
 data remove storage constructor:this queue

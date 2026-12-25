@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:sweet_berry_bush",
-    "global:sweet_berry_bush_crit",
-    "global:sweet_berry_bush_on_hit"
+    "global:sweet_berry_bush/default",
+    "global:sweet_berry_bush/crit",
+    "global:sweet_berry_bush/on_hit"
   ]
 }

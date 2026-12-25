@@ -7,7 +7,7 @@ execute unless score #health LOCAL matches 1.. run return fail
 # take the first object out of the queue
 data modify storage constructor:this middelware set from storage constructor:this queue[0]
 data remove storage constructor:this queue[0]
-execute if data storage config:debug {debug:1b,middleware:1b} run tellraw @a [{translate:admin.debug.middleware.damage,with:[{"storage":"constructor:this","nbt":"by_uuid.UUID"},{"storage":"constructor:this","nbt":"by_uuid.value"},{"storage":"constructor:this","nbt":"by_uuid.type"}]}]
+execute if data storage config:debug {debug:1b,middleware:1b} run tellraw @a [{translate:admin.debug.middleware.damage,with:[{"storage":"constructor:this","nbt":"middelware.UUID"},{"storage":"constructor:this","nbt":"middelware.value"},{"storage":"constructor:this","nbt":"middelware.damage_type"}]}]
 
 # check if health is smaller than the damage. Set damage as health to avoid a bug
 execute unless predicate component:middleware.validate_value store result storage constructor:this middelware.value float 1 run data get entity @s Health 1

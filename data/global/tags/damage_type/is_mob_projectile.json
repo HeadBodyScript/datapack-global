@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:mob_projectile",
-    "global:mob_projectile_crit",
-    "global:mob_projectile_on_hit"
+    "global:mob_projectile/default",
+    "global:mob_projectile/crit",
+    "global:mob_projectile/on_hit"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:thorns",
-    "global:thorns_crit",
-    "global:thorns_on_hit"
+    "global:thorns/default",
+    "global:thorns/crit",
+    "global:thorns/on_hit"
   ]
 }

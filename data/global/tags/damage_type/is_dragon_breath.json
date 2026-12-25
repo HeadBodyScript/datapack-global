@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:dragon_breath",
-    "global:dragon_breath_crit",
-    "global:dragon_breath_on_hit"
+    "global:dragon_breath/default",
+    "global:dragon_breath/crit",
+    "global:dragon_breath/on_hit"
   ]
 }

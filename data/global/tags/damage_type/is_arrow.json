@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:arrow",
-    "global:arrow_crit",
-    "global:arrow_on_hit"
+    "global:arrow/default",
+    "global:arrow/crit",
+    "global:arrow/on_hit"
   ]
 }

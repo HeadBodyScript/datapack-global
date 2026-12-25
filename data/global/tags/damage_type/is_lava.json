@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:lava",
-    "global:lava_crit",
-    "global:lava_on_hit"
+    "global:lava/default",
+    "global:lava/crit",
+    "global:lava/on_hit"
   ]
 }

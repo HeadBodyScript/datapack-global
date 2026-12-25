@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:fireworks",
-    "global:fireworks_crit",
-    "global:fireworks_on_hit"
+    "global:fireworks/default",
+    "global:fireworks/crit",
+    "global:fireworks/on_hit"
   ]
 }

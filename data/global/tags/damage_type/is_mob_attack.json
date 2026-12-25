@@ -3,14 +3,14 @@
     "minecraft:mob_attack",
     "minecraft:mob_attack_no_aggro",
     "minecraft:mob_projectile",
-    "global:mob_attack",
-    "global:mob_attack_crit",
-    "global:mob_attack_on_hit",
-    "global:mob_attack_no_aggro",
-    "global:mob_attack_no_aggro_crit",
-    "global:mob_attack_no_aggro_on_hit",
-    "global:mob_projectile",
-    "global:mob_projectile_crit",
-    "global:mob_projectile_on_hit"
+    "global:mob_attack/default",
+    "global:mob_attack/crit",
+    "global:mob_attack/on_hit",
+    "global:mob_attack_no_aggro/default",
+    "global:mob_attack_no_aggro/crit",
+    "global:mob_attack_no_aggro/on_hit",
+    "global:mob_projectile/default",
+    "global:mob_projectile/crit",
+    "global:mob_projectile/on_hit"
   ]
 }

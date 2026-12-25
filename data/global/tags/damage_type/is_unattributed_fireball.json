@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:unattributed_fireball",
-    "global:unattributed_fireball_crit",
-    "global:unattributed_fireball_on_hit"
+    "global:unattributed_fireball/default",
+    "global:unattributed_fireball/crit",
+    "global:unattributed_fireball/on_hit"
   ]
 }

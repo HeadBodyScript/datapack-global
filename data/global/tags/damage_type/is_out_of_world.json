@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:out_of_world",
-    "global:out_of_world_crit",
-    "global:out_of_world_on_hit"
+    "global:out_of_world/default",
+    "global:out_of_world/crit",
+    "global:out_of_world/on_hit"
   ]
 }

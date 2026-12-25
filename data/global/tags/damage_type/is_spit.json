@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:spit",
-    "global:spit_crit",
-    "global:spit_on_hit"
+    "global:spit/default",
+    "global:spit/crit",
+    "global:spit/on_hit"
   ]
 }

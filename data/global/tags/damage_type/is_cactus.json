@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:cactus",
-    "global:cactus_crit",
-    "global:cactus_on_hit"
+    "global:cactus/default",
+    "global:cactus/crit",
+    "global:cactus/on_hit"
   ]
 }

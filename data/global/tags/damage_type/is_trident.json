@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:trident",
-    "global:trident_crit",
-    "global:trident_on_hit"
+    "global:trident/default",
+    "global:trident/crit",
+    "global:trident/on_hit"
   ]
 }

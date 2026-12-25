@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:falling_block",
-    "global:falling_block_crit",
-    "global:falling_block_on_hit"
+    "global:falling_block/default",
+    "global:falling_block/crit",
+    "global:falling_block/on_hit"
   ]
 }

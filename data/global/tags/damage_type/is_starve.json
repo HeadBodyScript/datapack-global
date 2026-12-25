@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:starve",
-    "global:starve_crit",
-    "global:starve_on_hit"
+    "global:starve/default",
+    "global:starve/crit",
+    "global:starve/on_hit"
   ]
 }

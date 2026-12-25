@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:indirect_magic",
-    "global:indirect_magic_crit",
-    "global:indirect_magic_on_hit"
+    "global:indirect_magic/default",
+    "global:indirect_magic/crit",
+    "global:indirect_magic/on_hit"
   ]
 }

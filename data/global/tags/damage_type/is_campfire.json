@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:campfire",
-    "global:campfire_crit",
-    "global:campfire_on_hit"
+    "global:campfire/default",
+    "global:campfire/crit",
+    "global:campfire/on_hit"
   ]
 }

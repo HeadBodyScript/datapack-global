@@ -1,9 +1,11 @@
 # everything in this file is explained in constructor/README.md
 
 # object that gets added to the list `constructor:this macro`
-# value = float || type = string || UUID = int
+# value = float || damage_type = string || damage_sort = string || UUID = int
+# the damage dealt is `global:<damage_type>/<damage_sort>`
+# damage_sort: default, crit (set by component/crit), on_hit
 data remove storage config.constructor:template macro
-data modify storage config.constructor:template macro set value {"value": 0.0, "type": "player_attack", "UUID": 0 }
+data modify storage config.constructor:template macro set value {"value": 0.0, "damage_type": "player_attack", "damage_sort": "default", "UUID": 0 }
 data modify storage constructor:this macro set value []
 
 # scaling is a float: 1.0 = 100% of the stat, 1.5 = 150% of the stat
@@ -16,8 +18,8 @@ data modify storage constructor:this macro set value []
 # fixed = always crit once (only for crit_chance)
 data remove storage config.constructor:template stat
 data modify storage config.constructor:template stat set value {\
-	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
-	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
+	"damage":         {"bool": false, "value": 0.0, "damage_type": "player_attack", "damage_sort": "default", "scaling": []},\
+	"crit":           {"bool": false, "value": 0.0, \
         "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
         "crit_damage": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_damage", "scaling": 1.0}]}},\
 	"on_hit":      	  {"bool": false, "value": 0.0, "fixed": false},\

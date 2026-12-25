@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:fireball",
-    "global:fireball_crit",
-    "global:fireball_on_hit"
+    "global:fireball/default",
+    "global:fireball/crit",
+    "global:fireball/on_hit"
   ]
 }

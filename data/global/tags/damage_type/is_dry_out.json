@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:dry_out",
-    "global:dry_out_crit",
-    "global:dry_out_on_hit"
+    "global:dry_out/default",
+    "global:dry_out/crit",
+    "global:dry_out/on_hit"
   ]
 }

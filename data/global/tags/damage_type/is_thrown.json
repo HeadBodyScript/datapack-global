@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:thrown",
-    "global:thrown_crit",
-    "global:thrown_on_hit"
+    "global:thrown/default",
+    "global:thrown/crit",
+    "global:thrown/on_hit"
   ]
 }

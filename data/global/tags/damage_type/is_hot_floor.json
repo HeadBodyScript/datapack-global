@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:hot_floor",
-    "global:hot_floor_crit",
-    "global:hot_floor_on_hit"
+    "global:hot_floor/default",
+    "global:hot_floor/crit",
+    "global:hot_floor/on_hit"
   ]
 }

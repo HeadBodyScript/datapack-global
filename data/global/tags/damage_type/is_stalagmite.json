@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:stalagmite",
-    "global:stalagmite_crit",
-    "global:stalagmite_on_hit"
+    "global:stalagmite/default",
+    "global:stalagmite/crit",
+    "global:stalagmite/on_hit"
   ]
 }

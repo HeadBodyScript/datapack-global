@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:mace_smash",
-    "global:mace_smash_crit",
-    "global:mace_smash_on_hit"
+    "global:mace_smash/default",
+    "global:mace_smash/crit",
+    "global:mace_smash/on_hit"
   ]
 }

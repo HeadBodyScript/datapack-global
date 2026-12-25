@@ -1,7 +1,7 @@
 {
   "values": [
-    "global:player_attack",
-    "global:player_attack_crit",
-    "global:player_attack_on_hit"
+    "global:player_attack/default",
+    "global:player_attack/crit",
+    "global:player_attack/on_hit"
   ]
 }
