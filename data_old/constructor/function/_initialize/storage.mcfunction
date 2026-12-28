@@ -14,8 +14,8 @@ data modify storage constructor:this macro set value []
 # value = use `value` as a %, every 100% crit_chance = 1 crit
 # score = use the stat of the player (can only crit 1 time aka traditional crit)
 # fixed = always crit once (only for crit_chance)
-data remove storage config.constructor:template stat
-data modify storage config.constructor:template stat set value {\
+data remove storage constructor:config default
+data modify storage constructor:config default set value {\
 	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
 	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
         "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \

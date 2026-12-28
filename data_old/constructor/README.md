@@ -107,7 +107,7 @@ All the features and rules will be explained in this file
 These are the data values
 data modify storage config.constructor:template macro set value {"value": 0.0, "type": "player_attack", "UUID": 0 }
 data modify storage constructor:this macro set value []
-data modify storage config.constructor:template stat set value {\
+data modify storage constructor:config default set value {\
 	"damage":         {"bool": false, "value": 0.0, "type": "player_attack", "scaling": []},\
 	"crit":           {"bool": false, "value": 0.0, "type": "player_attack", \
         "crit_chance": {"value": 0.0, "override": "score", "scaling": [{"type": "crit_chance", "scaling": 1.0}]}, \
@@ -123,9 +123,9 @@ data modify storage config.constructor:template stat set value {\
 
 `config.constructor:template macro` is used as an object that gets added to `constructor:this macro` as a list
 `constructor:this macro` is a list that is looped through inside of the `macro_damage/middleware` functions
-`config.constructor:template stat` is what is copied into `constructor:this stat` where the constructor will used the data to return a value that is stored as `stat.{type}.modified_value` and should be saved as a `float`
+`constructor:config default` is what is copied into `constructor:this stat` where the constructor will used the data to return a value that is stored as `stat.{type}.modified_value` and should be saved as a `float`
 
-I will now explain how `config.constructor:template stat` is constructed
+I will now explain how `constructor:config default` is constructed
 We have the main values `damage`, `crit`, `on_hit`, `recursion`, `cooldown`, `duration`, `range`, `resource`, `tags`
 Inside each of these (except `tags`) there is a `"bool": true/false`. true = the constructor will calculate this component. false = this component is ignore. This is used to avoid calculating things that don't need to be calculated and reduces stress on the system
 Next there is `"value": 0.0` this is the default value of this stat
