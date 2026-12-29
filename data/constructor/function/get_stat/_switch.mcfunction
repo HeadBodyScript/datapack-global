@@ -1,3 +1,6 @@
+# requires PARSE to be set in the constructor
+execute if data storage constructor:this scaling{type:"parse"} run return run scoreboard players get #constructor.get_stat.PARSE PARSE
+
 # returns the stat (whole number) that belongs to constructor:this scaling.type
 # abilities
 execute if data storage constructor:this scaling{type:"ability_cooldown"} run return run function constructor:get_stat/ability_cooldown
